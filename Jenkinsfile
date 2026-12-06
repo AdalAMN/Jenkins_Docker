@@ -9,7 +9,7 @@ pipeline {
         }
         stage('Ver arquivos') {
             steps {
-                bat 'ls -la'
+                bat 'dir'
             }
         }
     }
