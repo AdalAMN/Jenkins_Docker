@@ -1,0 +1,10 @@
+services:
+  test:
+    image: eclipse-temurin:17-jre      # apenas JRE: executa, mas nao compila
+    container_name: container-test
+    working_dir: /app
+    volumes:
+      - ./out:/app:ro                  # recebe SOMENTE as classes compiladas, em leitura
+    command: >
+      sh -c "echo '>>> [TEST] Executando testes...' &&
+             java -cp /app TesteConversorTemperatura"

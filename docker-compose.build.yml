@@ -1,0 +1,12 @@
+services:
+  build:
+    image: eclipse-temurin:17-jdk      # JDK completo: tem o javac
+    container_name: container-build
+    working_dir: /app
+    volumes:
+      - ./:/app                        # codigo-fonte do workspace do Jenkins
+    command: >
+      sh -c "echo '>>> [BUILD] Compilando...' &&
+             rm -rf out && mkdir out &&
+             javac -d out ConversorTemperatura.java TesteConversorTemperatura.java &&
+             echo '>>> [BUILD] Compilacao concluida: classes geradas em /app/out'"
